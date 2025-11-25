@@ -1,0 +1,1236 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
+
+/* CSS Variables for theming */
+:root {
+  --bg-primary: #f3f4f6;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+  --bg-item: #f9fafb;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+  --text-placeholder: #9ca3af;
+  --border-color: #d1d5db;
+  --border-focus: #000000;
+  --btn-primary-bg: #000000;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #1f2937;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #374151;
+  --btn-secondary-hover: #f9fafb;
+  --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  /* Template color variables */
+  --resume-primary: #2563eb;
+  --resume-accent: #1e40af;
+  --resume-sidebar-bg: #f5f5f5;
+  /* Added customizable style variables */
+  --resume-name-size: 32px;
+  --resume-title-size: 12px;
+  --resume-section-size: 12px;
+  --resume-body-size: 10px;
+  --resume-name-color: #111827;
+  --resume-main-text-color: #374151;
+  --resume-sidebar-text-color: #374151;
+  --resume-padding-top: 24px;
+  --resume-padding-right: 24px;
+  --resume-padding-bottom: 24px;
+  --resume-padding-left: 16px;
+  --resume-margin-top: 0mm;
+  --resume-margin-right: 0mm;
+  --resume-margin-bottom: 0mm;
+  --resume-margin-left: 0mm;
+  /* Added skill bar color variable */
+  --resume-skill-bar-color: #374151;
+  /* Letter paper dimensions: 8.5 x 11 inches at 96 DPI */
+  --paper-width: 816px;
+  --paper-height: 1056px;
+}
+
+/* Dark mode variables */
+.dark {
+  --bg-primary: #111827;
+  --bg-card: #1f2937;
+  --bg-input: #374151;
+  --bg-item: rgba(55, 65, 81, 0.5);
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-placeholder: #6b7280;
+  --border-color: #4b5563;
+  --border-focus: #ffffff;
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+  --btn-primary-hover: #e5e7eb;
+  --btn-secondary-bg: #1f2937;
+  --btn-secondary-text: #d1d5db;
+  --btn-secondary-hover: #374151;
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+  line-height: 1.5;
+}
+
+/* Scrollbar styles */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #888 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #888;
+  border-radius: 3px;
+}
+
+/* Container */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover);
+}
+
+.btn-icon {
+  padding: 0.5rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background-color: var(--btn-secondary-hover);
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-add:hover {
+  color: var(--text-primary);
+}
+
+.btn-remove {
+  padding: 0.5rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.btn-remove:hover {
+  color: #ef4444;
+}
+
+/* Icons */
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.icon-small {
+  width: 1rem;
+  height: 1rem;
+}
+
+.sun-icon {
+  display: none;
+}
+
+.moon-icon {
+  display: block;
+}
+
+.dark .sun-icon {
+  display: block;
+}
+
+.dark .moon-icon {
+  display: none;
+}
+
+/* Main content layout */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .main-content {
+    flex-direction: row;
+  }
+}
+
+/* Form panel */
+.form-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .form-panel {
+    flex: 0 0 45%;
+  }
+}
+
+/* Preview panel */
+.preview-panel {
+  flex: 1;
+}
+
+@media (min-width: 1024px) {
+  .preview-panel {
+    flex: 0 0 55%;
+    position: sticky;
+    top: 1.5rem;
+    align-self: flex-start;
+  }
+}
+
+/* Cards */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+/* Form elements */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group:last-child {
+  margin-bottom: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+/* Added form-grid for profile form inputs */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-grid .form-group {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.input:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px var(--border-focus);
+}
+
+.textarea {
+  resize: none;
+}
+
+.input-small {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+/* Dynamic fields */
+.dynamic-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-row {
+  display: flex;
+  gap: 0.5rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.field-item {
+  padding: 1rem;
+  background-color: var(--bg-item);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Added skill field with range input */
+.skill-field-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: var(--bg-item);
+  border-radius: var(--radius);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.skill-field-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.skill-range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-range-row input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border-color);
+  outline: none;
+  cursor: pointer;
+}
+
+.skill-range-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--btn-primary-bg);
+  cursor: pointer;
+}
+
+.skill-range-row .skill-percentage {
+  min-width: 40px;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Preview card */
+.preview-card {
+  height: 100%;
+}
+
+/* Updated preview header with actions container */
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.preview-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.auto-saved {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Template Selection Styles */
+.template-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.template-option {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.template-option input[type="radio"] {
+  display: none;
+}
+
+/* Updated template preview to show two-column layout */
+.template-preview {
+  width: 100%;
+  aspect-ratio: 8.5 / 13;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  overflow: hidden;
+}
+
+.template-option input[type="radio"]:checked + .template-preview {
+  border-color: var(--btn-primary-bg);
+  box-shadow: 0 0 0 2px var(--btn-primary-bg);
+}
+
+.template-preview-sidebar {
+  width: 35%;
+  height: 100%;
+}
+
+.template-preview-main {
+  width: 65%;
+  height: 100%;
+}
+
+/* Plain Template Preview */
+.template-plain .template-preview-sidebar {
+  background-color: #f5f5f5;
+}
+
+.template-plain .template-preview-main {
+  background-color: #ffffff;
+}
+
+/* Simple B&W Template Preview */
+.template-simple .template-preview-sidebar {
+  background-color: #1a1a1a;
+}
+
+.template-simple .template-preview-main {
+  background-color: #ffffff;
+}
+
+/* Colorful Template Preview */
+.template-colorful .template-preview-sidebar {
+  background-color: var(--resume-primary);
+}
+
+.template-colorful .template-preview-main {
+  background-color: #ffffff;
+}
+
+.template-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Color Picker Section */
+.color-picker-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.color-picker-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.color-input {
+  width: 48px;
+  height: 38px;
+  padding: 2px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: var(--bg-input);
+}
+
+.color-input::-webkit-color-swatch-wrapper {
+  padding: 2px;
+}
+
+.color-input::-webkit-color-swatch {
+  border-radius: 4px;
+  border: none;
+}
+
+.color-text-input {
+  flex: 1;
+  font-family: monospace;
+}
+
+/* Added style customization section styles */
+.style-section {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.style-section:last-of-type {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.style-section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.style-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.style-grid .form-group,
+.style-grid-4 .form-group {
+  margin-bottom: 0;
+}
+
+/* Photo Upload Styles */
+.photo-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.photo-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--bg-item);
+  border: 2px dashed var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--text-muted);
+}
+
+.photo-upload-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.photo-upload-btn {
+  cursor: pointer;
+}
+
+.photo-upload-btn input {
+  display: none;
+}
+
+/* Preview wrapper with scaling support */
+.preview-wrapper {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #e5e7eb;
+  padding: 1rem;
+  border-radius: var(--radius);
+  /* Set fixed height to ensure all content is visible */
+  height: calc(100vh - 220px);
+  min-height: 400px;
+}
+
+.preview-scaler {
+  transform-origin: top center;
+  transition: transform 0.2s ease;
+}
+
+/* Resume preview - Fixed pixel dimensions for PDF accuracy */
+.resume-preview {
+  width: var(--paper-width);
+  height: var(--paper-height);
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Inter", system-ui, sans-serif;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Two Column Resume Layout */
+.resume-layout {
+  display: flex;
+  height: 100%;
+}
+
+/* Sidebar (Left Column) - uses CSS variables for padding */
+.resume-sidebar {
+  width: 35%;
+  height: 100%;
+  background-color: var(--resume-sidebar-bg);
+  padding: var(--resume-padding-top) var(--resume-padding-left)
+    var(--resume-padding-bottom) var(--resume-padding-left);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Main Content (Right Column) - uses CSS variables for padding */
+.resume-main {
+  width: 65%;
+  height: 100%;
+  padding: var(--resume-padding-top) var(--resume-padding-right)
+    var(--resume-padding-bottom) var(--resume-padding-right);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Photo styles */
+.resume-photo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.resume-photo-wrapper {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.resume-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.resume-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resume-photo-placeholder svg {
+  width: 48px;
+  height: 48px;
+  color: #9ca3af;
+}
+
+/* Sidebar Section Titles - uses CSS variables */
+.resume-sidebar-title {
+  font-size: var(--resume-section-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #000000;
+  background-color: #e5e5e5;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.resume-sidebar-section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contact List - uses CSS variables for colors and sizes */
+.resume-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: var(--resume-body-size);
+  color: var(--resume-sidebar-text-color);
+  line-height: 1.4;
+}
+
+.contact-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--resume-sidebar-text-color);
+}
+
+/* Skills with percentage bars styles */
+.resume-skills-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skill-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.skill-bar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skill-bar-name {
+  font-size: var(--resume-body-size);
+  color: var(--resume-sidebar-text-color);
+  font-weight: 500;
+}
+
+.skill-bar-percentage {
+  font-size: calc(var(--resume-body-size) - 1px);
+  color: var(--resume-sidebar-text-color);
+  opacity: 0.7;
+}
+
+.skill-bar-track {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background-color: var(--resume-skill-bar-color);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* Certificates list styles */
+.resume-certificates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.certificate-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.certificate-title {
+  font-size: var(--resume-body-size);
+  color: var(--resume-sidebar-text-color);
+  font-weight: 500;
+}
+
+.certificate-year {
+  font-size: calc(var(--resume-body-size) - 1px);
+  color: var(--resume-sidebar-text-color);
+  opacity: 0.7;
+}
+
+/* Added Profile section styles */
+.resume-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.profile-label {
+  font-size: calc(var(--resume-body-size) - 1px);
+  color: var(--resume-sidebar-text-color);
+  opacity: 0.7;
+  font-weight: 500;
+}
+
+.profile-value {
+  font-size: var(--resume-body-size);
+  color: var(--resume-sidebar-text-color);
+}
+
+/* Main Content Header - uses CSS variables */
+.resume-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.resume-name {
+  font-family: "Playfair Display", serif;
+  font-size: var(--resume-name-size);
+  font-weight: 400;
+  color: var(--resume-name-color);
+  line-height: 1.1;
+}
+
+.resume-title {
+  font-size: var(--resume-title-size);
+  color: var(--resume-main-text-color);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.35rem;
+  opacity: 0.8;
+}
+
+/* Objective section styles */
+.resume-objective {
+  font-size: var(--resume-body-size);
+  color: var(--resume-main-text-color);
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* Main Section Titles - uses CSS variables */
+.resume-main-title {
+  font-size: var(--resume-section-size);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--resume-main-text-color);
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resume-main-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: #d1d5db;
+}
+
+.resume-main-section {
+  margin-bottom: 1.5rem;
+}
+
+/* Experience Entries - uses CSS variables */
+.resume-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.resume-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.resume-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.resume-entry-title {
+  font-size: calc(var(--resume-body-size) + 2px);
+  font-weight: 600;
+  color: var(--resume-main-text-color);
+}
+
+.resume-entry-subtitle {
+  font-size: var(--resume-body-size);
+  color: var(--resume-main-text-color);
+  opacity: 0.85;
+}
+
+.resume-entry-date {
+  font-size: var(--resume-body-size);
+  color: var(--resume-main-text-color);
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+.resume-entry-description {
+  font-size: var(--resume-body-size);
+  color: var(--resume-main-text-color);
+  line-height: 1.5;
+  margin-top: 0.375rem;
+  text-align: justify;
+}
+
+/* Education level badge */
+.education-level-badge {
+  display: inline-block;
+  font-size: calc(var(--resume-body-size) - 2px);
+  padding: 0.15rem 0.4rem;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+  color: var(--resume-main-text-color);
+}
+
+/* Added References Grid Styles */
+.resume-references-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.resume-references-grid .reference-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.reference-name {
+  font-size: calc(var(--resume-body-size) + 1px);
+  font-weight: 600;
+  color: var(--resume-main-text-color);
+}
+
+.reference-title {
+  font-size: var(--resume-body-size);
+  color: var(--resume-main-text-color);
+  opacity: 0.85;
+}
+
+.reference-contact {
+  font-size: calc(var(--resume-body-size) - 1px);
+  color: var(--resume-main-text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.2rem;
+  opacity: 0.75;
+}
+
+.reference-contact span {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.reference-contact strong {
+  font-weight: 500;
+  color: var(--resume-main-text-color);
+}
+
+/* ========== TEMPLATE STYLES ========== */
+
+/* Plain Template */
+.template-plain-preview .resume-sidebar {
+  background-color: #f5f5f5;
+}
+
+.template-plain-preview .resume-sidebar-title {
+  background-color: #e5e5e5;
+  color: #000000;
+}
+
+.template-plain-preview .resume-photo-wrapper {
+  border-color: #ffffff;
+}
+
+.template-plain-preview .skill-bar-fill {
+  background-color: #374151;
+}
+
+/* Simple B&W Template */
+.template-simple-preview .resume-sidebar {
+  background-color: #1a1a1a;
+}
+
+.template-simple-preview .resume-sidebar-title {
+  background-color: #333333;
+  color: #ffffff;
+}
+
+.template-simple-preview .resume-contact-list,
+.template-simple-preview .contact-item,
+.template-simple-preview .contact-icon,
+.template-simple-preview .skill-bar-name,
+.template-simple-preview .skill-bar-percentage,
+.template-simple-preview .certificate-title,
+.template-simple-preview .certificate-year {
+  color: #e5e5e5 !important;
+}
+
+.template-simple-preview .skill-bar-track {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.template-simple-preview .skill-bar-fill {
+  background-color: #ffffff;
+}
+
+.template-simple-preview .resume-photo-wrapper {
+  border-color: #ffffff;
+}
+
+/* Colorful Template - uses CSS variables for dynamic colors */
+.template-colorful-preview .resume-sidebar {
+  background-color: var(--resume-primary);
+}
+
+.template-colorful-preview .resume-sidebar-title {
+  background-color: var(--resume-accent);
+  color: #ffffff;
+}
+
+/* Colorful template sidebar text is always white */
+.template-colorful-preview .resume-sidebar .contact-item,
+.template-colorful-preview .resume-sidebar .contact-icon,
+.template-colorful-preview .resume-sidebar .skill-bar-name,
+.template-colorful-preview .resume-sidebar .skill-bar-percentage,
+.template-colorful-preview .resume-sidebar .certificate-title,
+.template-colorful-preview .resume-sidebar .certificate-year {
+  color: #ffffff !important;
+}
+
+.template-colorful-preview .skill-bar-track {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.template-colorful-preview .skill-bar-fill {
+  background-color: #ffffff;
+}
+
+.template-colorful-preview .resume-photo-wrapper {
+  border-color: #ffffff;
+}
+
+.template-colorful-preview .resume-main-title {
+  color: var(--resume-primary);
+}
+
+.template-colorful-preview .resume-main-title::after {
+  background-color: var(--resume-primary);
+}
+
+.template-colorful-preview .resume-entry-title {
+  color: var(--resume-accent);
+}
+
+.template-colorful-preview .education-level-badge {
+  background-color: var(--resume-primary);
+  color: #ffffff;
+}
+
+/* Fullscreen modal styles */
+.fullscreen-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.fullscreen-modal.hidden {
+  display: none;
+}
+
+.fullscreen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.fullscreen-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.fullscreen-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  padding: 2rem;
+}
+
+/* Helper classes */
+.hidden {
+  display: none !important;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
